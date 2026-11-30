@@ -1,5 +1,6 @@
 /**
  * JuntaJunta — Script leve para tema Claro/Escuro do site,
+ * cobertura de pré-lançamento com contagem regressiva até 01/01/2027,
  * navegação mobile acessível e simulador rápido no Hero.
  * Zero dependências externas.
  */
@@ -7,7 +8,34 @@
   'use strict';
 
   const THEME_KEY = 'juntajunta-theme';
+  const PREVIEW_KEY = 'juntajunta-preview';
+  const LAUNCH_TIMESTAMP = new Date('2027-01-01T00:00:00-03:00').getTime();
   const root = document.documentElement;
+
+  // Verifica imediatamente se o pré-lançamento deve ficar desbloqueado (evita flash)
+  function isPrelaunchUnlocked() {
+    if (Date.now() >= LAUNCH_TIMESTAMP) {
+      return true;
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === 'juju') {
+        sessionStorage.setItem(PREVIEW_KEY, '1');
+        return true;
+      }
+      if (sessionStorage.getItem(PREVIEW_KEY) === '1') {
+        return true;
+      }
+    } catch (_) {
+      // Ignora caso sessionStorage esteja indisponível
+    }
+    return false;
+  }
+
+  const prelaunchUnlockedInitially = isPrelaunchUnlocked();
+  if (prelaunchUnlockedInitially) {
+    root.setAttribute('data-prelaunch', 'unlocked');
+  }
 
   function getPreferredTheme() {
     const saved = localStorage.getItem(THEME_KEY);
@@ -34,7 +62,91 @@
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
 
+  function pad2(n) {
+    return String(Math.max(0, n)).padStart(2, '0');
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    // 0. Cobertura de Pré-Lançamento (apenas presente na index.html)
+    const prelaunchOverlay = document.getElementById('prelaunch-overlay');
+    if (prelaunchOverlay) {
+      let countdownTimer = null;
+
+      function unlockSite(persistPreview) {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        if (persistPreview) {
+          try {
+            sessionStorage.setItem(PREVIEW_KEY, '1');
+          } catch (_) {}
+        }
+        root.classList.remove('prelaunch-locked');
+        prelaunchOverlay.classList.add('is-hiding');
+        window.setTimeout(function () {
+          root.setAttribute('data-prelaunch', 'unlocked');
+          prelaunchOverlay.remove();
+        }, 360);
+      }
+
+      if (prelaunchUnlockedInitially) {
+        prelaunchOverlay.remove();
+      } else {
+        root.classList.add('prelaunch-locked');
+
+        const elDays = document.getElementById('cd-days');
+        const elHours = document.getElementById('cd-hours');
+        const elMinutes = document.getElementById('cd-minutes');
+        const elSeconds = document.getElementById('cd-seconds');
+
+        function updateCountdown() {
+          const diff = LAUNCH_TIMESTAMP - Date.now();
+          if (diff <= 0) {
+            unlockSite(false);
+            return;
+          }
+
+          const totalSeconds = Math.floor(diff / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+
+          if (elDays) elDays.textContent = pad2(days);
+          if (elHours) elHours.textContent = pad2(hours);
+          if (elMinutes) elMinutes.textContent = pad2(minutes);
+          if (elSeconds) elSeconds.textContent = pad2(seconds);
+        }
+
+        updateCountdown();
+        countdownTimer = window.setInterval(updateCountdown, 1000);
+
+        // Atalho secreto: 5 cliques seguidos no caranguejo JuJu
+        const mascotBtn = document.getElementById('prelaunch-mascot');
+        if (mascotBtn) {
+          let tapCount = 0;
+          let tapResetTimer = null;
+
+          mascotBtn.addEventListener('click', function () {
+            tapCount += 1;
+            mascotBtn.classList.remove('is-tapped');
+            void mascotBtn.offsetWidth;
+            mascotBtn.classList.add('is-tapped');
+
+            if (tapResetTimer) clearTimeout(tapResetTimer);
+            if (tapCount >= 5) {
+              unlockSite(true);
+              return;
+            }
+            tapResetTimer = window.setTimeout(function () {
+              tapCount = 0;
+            }, 2500);
+          });
+        }
+      }
+    }
+
     // 1. Toggle de tema global do site
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {

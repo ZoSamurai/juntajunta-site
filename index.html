@@ -23,6 +23,55 @@
   <script src="./assets/js/main.js"></script>
 </head>
 <body>
+  <!-- Cobertura de Pré-Lançamento (desbloqueio automático em 01/01/2027 ou via ?preview=juju / 5 cliques no JuJu) -->
+  <div id="prelaunch-overlay" class="prelaunch-overlay" role="dialog" aria-modal="true" aria-labelledby="prelaunch-title">
+    <div class="prelaunch-inner">
+      <div class="prelaunch-stage">
+        <div class="prelaunch-glow" aria-hidden="true"></div>
+        <button type="button" id="prelaunch-mascot" class="prelaunch-mascot-btn" aria-label="Mascote JuJu trabalhando na construção do JuntaJunta">
+          <img class="prelaunch-mascot-img" src="./assets/img/juju-logo.svg" alt="Mascote JuJu do JuntaJunta" width="144" height="106">
+        </button>
+      </div>
+
+      <span class="prelaunch-badge">
+        <span class="prelaunch-badge-dot" aria-hidden="true"></span>
+        EM CONSTRUÇÃO • LANÇAMENTO EM BREVE
+      </span>
+
+      <h1 id="prelaunch-title" class="prelaunch-title">O JuJu está arrumando a casa!</h1>
+
+      <p class="prelaunch-subtitle">
+        Estamos finalizando os últimos detalhes do JuntaJunta antes de abrir as portas na Google Play Store.
+      </p>
+
+      <div class="countdown-grid" aria-label="Contagem regressiva para o lançamento em 01 de Janeiro de 2027">
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-days">00</span>
+          <span class="countdown-label">Dias</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-minutes">00</span>
+          <span class="countdown-label">Minutos</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-seconds">00</span>
+          <span class="countdown-label">Segundos</span>
+        </div>
+      </div>
+
+      <nav class="prelaunch-footer" aria-label="Links legais e suporte durante o pré-lançamento">
+        <a href="./privacidade.html">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Uso</a>
+        <a href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a>
+      </nav>
+    </div>
+  </div>
+
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
   <!-- Header / Navbar fixa -->
