@@ -31,7 +31,7 @@ Repositório oficial do site estático do aplicativo Android **JuntaJunta** (`co
 │   ├── js/
 │   │   └── main.js             # Alternância de tema e menu mobile acessível
 │   └── img/
-│       └── juju-logo.svg       # Ilustração vetorial SVG do mascote JuJu
+│       └── juju-logo.png       # Ilustração oficial PNG do mascote JuJu
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       ├── bug_report.yml      # Template estruturado para relato de bugs
