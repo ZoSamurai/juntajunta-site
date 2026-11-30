@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📧 Suporte Privado / Dúvidas sobre Compra
+    url: mailto:juntajunta.app@gmail.com
+    about: Para questões sobre compras na Google Play ou assuntos que envolvam dados pessoais, envie um e-mail direto.
+  - name: 🌐 Site Oficial & Política de Privacidade
+    url: https://zosamurai.github.io/juntajunta-site/
+    about: Consulte a documentação, Termos de Uso e Política de Privacidade do JuntaJunta.

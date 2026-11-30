@@ -1,0 +1,94 @@
+name: 🐛 Reportar um Problema (Bug)
+description: Encontrou algum erro, travamento ou comportamento inesperado no JuntaJunta? Conte para nós com detalhes.
+title: "[Bug]: "
+labels: ["bug", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **JuntaJunta**! 🦀
+        Preencha os campos abaixo com o máximo de detalhes possível para conseguirmos reproduzir o problema rapidamente.
+        *(⚠️ Nunca cole arquivos de backup `.jujucry`, senhas mestras ou dados bancários reais aqui.)*
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Qual área do aplicativo foi afetada?
+      description: Selecione a tela ou funcionalidade onde o problema ocorreu.
+      options:
+        - Visão Mensal / Saldo e Extrato
+        - Juntamentos (Caixinhas e Parcelamentos)
+        - Gastos Fixos
+        - Importação / Exportação (.ofx, .csv)
+        - Cofre de Dados e Backup (.jujucry / Google Drive)
+        - Lembretes e Notificações
+        - Aparência, Temas e Acessibilidade
+        - Compra / Restauração do JuntaJunta Completo
+        - Outro / Geral
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Versão do JuntaJunta
+      description: Você pode ver essa informação no rodapé do menu lateral (ex: v1.0.0) ou na Google Play Store.
+      placeholder: "Ex: v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device_info
+    attributes:
+      label: Modelo do Celular e Versão do Android
+      description: Ajuda a identificar problemas específicos de tela ou sistema.
+      placeholder: "Ex: Samsung Galaxy A54 • Android 14"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu?
+      description: Descreva de forma clara e objetiva qual foi o problema encontrado.
+      placeholder: "Ex: Ao tentar dar baixa na última parcela de um Juntamento, o saldo não atualizou..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passo a passo para reproduzir
+      description: Como podemos fazer o mesmo erro acontecer aqui?
+      value: |
+        1. Abri a tela de...
+        2. Toquei em...
+        3. Preenchi o campo...
+        4. O erro aconteceu quando...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava que acontecesse?
+      placeholder: "Ex: Esperava que a parcela fosse marcada como paga e o valor fosse descontado do saldo do mês."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Com que frequência isso acontece?
+      options:
+        - Sempre que faço esses passos
+        - Às vezes / Intermitente
+        - Aconteceu apenas uma vez
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Capturas de tela ou observações extras (Opcional)
+      description: Se puder, arraste aqui uma captura de tela (lembre-se de ocultar valores pessoais, se preferir).

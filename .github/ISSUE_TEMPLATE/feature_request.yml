@@ -1,0 +1,26 @@
+name: 💡 Sugerir Ideia ou Melhoria
+description: Tem uma sugestão de funcionalidade, melhoria de usabilidade ou novo tema para o JuntaJunta?
+title: "[Sugestão]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Adoramos ouvir ideias da comunidade para evoluir o **JuntaJunta** mantendo nossa filosofia simples, offline e sem anúncios! 🦀
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema ou necessidade essa ideia resolve?
+      description: Conte como isso ajudaria na sua organização financeira do dia a dia.
+      placeholder: "Ex: Gostaria de poder filtrar meus gastos fixos por categoria para visualizar melhor..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Como você imagina essa funcionalidade no app?
+      description: Descreva como gostaria que funcionasse na prática.
+    validations:
+      required: true

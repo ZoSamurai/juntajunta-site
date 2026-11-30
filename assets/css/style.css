@@ -1,0 +1,1727 @@
+/* ==========================================================================
+   JuntaJunta — Material Design 3 (M3) Tonal Surface System
+   Hierarquia tonal de superfícies sem dependência de bordas finas genéricas
+   ========================================================================== */
+
+:root {
+  /* Cores Primárias (Paleta Oficial JuJu: Tomato Jam / Vibrant Coral) */
+  --md-primary: #D1342B;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FDE4DF;
+  --md-on-primary-container: #5C100B;
+
+  /* Cores Secundárias (Steel Blue) */
+  --md-secondary: #2883BF;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #D6E9F8;
+  --md-on-secondary-container: #0A2B44;
+
+  /* Cores Terciárias (Verde Folha / Saúde Financeira) */
+  --md-tertiary: #2E6B47;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #C4F1D4;
+  --md-on-tertiary-container: #062916;
+
+  /* Hierarquia Tonal de Superfícies M3 — Modo Claro */
+  --md-background: #FCF8F7;
+  --md-on-background: #201A19;
+  --md-surface: #FCF8F7;
+  --md-on-surface: #201A19;
+  --md-on-surface-variant: #574A48;
+
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F6EFEA;
+  --md-surface-container: #EFE7E2;
+  --md-surface-container-high: #E8DFD9;
+  --md-surface-container-highest: #E0D6CF;
+
+  --md-outline: #8A7A77;
+  --md-outline-variant: #DCD0CA;
+
+  /* Elevação M3 suave */
+  --elevation-1: 0 1px 2px rgba(32, 26, 25, 0.06), 0 1px 3px rgba(32, 26, 25, 0.04);
+  --elevation-2: 0 4px 12px rgba(32, 26, 25, 0.07), 0 2px 4px rgba(32, 26, 25, 0.04);
+  --elevation-3: 0 16px 40px rgba(32, 26, 25, 0.10), 0 4px 12px rgba(32, 26, 25, 0.05);
+
+  /* Tipografia e Forma M3 */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  --header-height: 72px;
+  --max-width: 1140px;
+  --transition: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Hierarquia Tonal de Superfícies M3 — Modo Escuro */
+[data-theme="dark"] {
+  --md-primary: #FD7056;
+  --md-on-primary: #4C0F08;
+  --md-primary-container: #741D16;
+  --md-on-primary-container: #FFDAD4;
+
+  --md-secondary: #7CB8E6;
+  --md-on-secondary: #003354;
+  --md-secondary-container: #1A4466;
+  --md-on-secondary-container: #D0E8FF;
+
+  --md-tertiary: #8ED4A5;
+  --md-on-tertiary: #00391D;
+  --md-tertiary-container: #154E30;
+  --md-on-tertiary-container: #C4F1D4;
+
+  --md-background: #141211;
+  --md-on-background: #EFE4E1;
+  --md-surface: #141211;
+  --md-on-surface: #EFE4E1;
+  --md-on-surface-variant: #C9BCB9;
+
+  --md-surface-container-lowest: #0E0C0B;
+  --md-surface-container-low: #1C1918;
+  --md-surface-container: #231F1E;
+  --md-surface-container-high: #2D2826;
+  --md-surface-container-highest: #383230;
+
+  --md-outline: #9A8B88;
+  --md-outline-variant: #443B39;
+
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --elevation-2: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --elevation-3: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--md-on-background);
+  background-color: var(--md-background);
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+h1, h2, h3, .brand {
+  font-family: var(--font-display);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--md-primary);
+  text-decoration: none;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  padding: 2px 7px;
+  border-radius: 7px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.scroll-target {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* ==========================================================================
+   Header / Top App Bar M3
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--md-surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--md-on-surface);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background-color: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--md-surface-container-high);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: block; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+
+/* Menu Mobile */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background: var(--md-surface-container-low);
+  padding: 16px 20px 24px;
+  box-shadow: var(--elevation-3);
+  z-index: 99;
+}
+
+.mobile-nav.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav a {
+  color: var(--md-on-surface);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a[aria-current="page"] {
+  background: var(--md-surface-container-high);
+}
+
+@media (min-width: 860px) {
+  .nav-links {
+    display: flex;
+  }
+  .menu-toggle-btn {
+    display: none;
+  }
+  .mobile-nav.is-open {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Botões Material Design 3
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.2;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), filter var(--transition);
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--elevation-1);
+}
+
+.btn-filled:hover {
+  box-shadow: var(--elevation-2);
+  filter: brightness(1.06);
+}
+
+.btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.btn-tonal:hover {
+  filter: brightness(0.96);
+}
+
+[data-theme="dark"] .btn-tonal:hover {
+  filter: brightness(1.12);
+}
+
+.btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   A. Hero Section & Interactive Phone Mockup
+   ========================================================================== */
+
+.hero {
+  padding: 48px 0 72px;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .hero {
+    padding: 72px 0 88px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+  }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-primary);
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(1.95rem, 4vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+  color: var(--md-on-surface);
+}
+
+.hero-subtitle {
+  margin: 0 0 28px;
+  font-size: 1.08rem;
+  color: var(--md-on-surface-variant);
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-low);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.trust-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--md-primary);
+}
+
+/* Mockup Interativo do Hero (Superfícies Tonais M3) */
+.hero-mockup-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 392px;
+  background: var(--md-surface-container-low);
+  border-radius: 36px;
+  padding: 18px 20px 22px;
+  box-shadow: var(--elevation-3);
+  position: relative;
+}
+
+.phone-notch {
+  width: 68px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-highest);
+  margin: 0 auto 14px;
+}
+
+.phone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.phone-app-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-app-title {
+  display: block;
+  font-weight: 800;
+  font-size: 0.96rem;
+  line-height: 1.15;
+}
+
+.phone-app-month {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+}
+
+.phone-status-chip {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.hero-balance-card {
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--elevation-1);
+}
+
+[data-theme="dark"] .hero-balance-card {
+  background: var(--md-surface-container-high);
+}
+
+.hero-balance-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+
+.hero-balance-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.hero-balance-badge.is-alert {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.hero-balance-value {
+  font-size: 1.88rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--md-on-surface);
+  margin: 4px 0 12px;
+}
+
+.flow-bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--md-surface-container-highest);
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.flow-bar-in {
+  background: var(--md-secondary);
+  border-radius: var(--radius-pill);
+  transition: width 260ms ease;
+}
+
+.flow-bar-out {
+  background: var(--md-primary);
+  border-radius: var(--radius-pill);
+  transition: width 260ms ease;
+}
+
+.flow-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--md-on-surface-variant);
+}
+
+.flow-in-text, .flow-out-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-in, .dot-out {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-in { background: var(--md-secondary); }
+.dot-out { background: var(--md-primary); }
+
+/* Atalhos rápidos interativos no Hero */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.qa-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.qa-btn small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.qa-btn:hover { filter: brightness(1.06); }
+.qa-btn:active { transform: scale(0.96); }
+
+.qa-income {
+  background: var(--md-secondary);
+  color: var(--md-on-secondary);
+}
+
+.qa-expense {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.qa-reset {
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  padding: 10px 13px;
+}
+
+.mini-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  padding: 0 2px;
+}
+
+.mini-feed-hint {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.mini-tx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--md-surface-container);
+  border-radius: var(--radius-md);
+}
+
+.mini-tx-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mini-tx-emoji {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.mini-tx-left strong {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+
+.mini-tx-left span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--md-on-surface-variant);
+}
+
+.mini-tx-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mini-tx-val.is-in { color: var(--md-secondary); }
+.mini-tx-val.is-out { color: var(--md-primary); }
+
+/* ==========================================================================
+   Seções Tonais M3 (sem divisórias rígidas)
+   ========================================================================== */
+
+.section {
+  padding: 72px 0;
+}
+
+.section-tonal {
+  background: var(--md-surface-container-low);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.section-header.centered {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--md-primary);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+  font-size: 1.04rem;
+}
+
+/* ==========================================================================
+   B. Vitrine das Funcionalidades Reais (Hierarquia Tonal M3)
+   ========================================================================== */
+
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.showcase-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .showcase-stack {
+    gap: 80px;
+  }
+  .showcase-row {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 52px;
+  }
+  .showcase-row.is-reversed .showcase-copy {
+    order: 2;
+  }
+  .showcase-row.is-reversed .showcase-visual {
+    order: 1;
+  }
+}
+
+.feature-tag {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 14px;
+}
+
+.showcase-copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.38rem, 2.4vw, 1.78rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.showcase-copy p {
+  margin: 0 0 18px;
+  color: var(--md-on-surface-variant);
+  font-size: 0.99rem;
+}
+
+.feature-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.feature-bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+  color: var(--md-on-surface-variant);
+}
+
+.feature-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-primary);
+}
+
+.feature-bullets strong {
+  color: var(--md-on-surface);
+}
+
+/* Mini-interfaces Visuais — Superfície Elevada Tonal M3 (sem bordas) */
+.ui-mockup {
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--elevation-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="dark"] .ui-mockup {
+  background: var(--md-surface-container);
+}
+
+.ui-mockup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 4px;
+  font-size: 0.95rem;
+}
+
+.ui-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+.ui-pill.is-accent {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.ui-pill.is-green {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+/* Mockup 1: Juntamentos */
+.mock-goal-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme="dark"] .mock-goal-card {
+  background: var(--md-surface-container-high);
+}
+
+.mock-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mock-goal-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mock-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.mock-goal-id strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.mock-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  margin-top: 3px;
+}
+
+.badge-savings {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.badge-debt {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.mock-pct {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--md-secondary);
+}
+
+.mock-pct.is-muted {
+  color: var(--md-primary);
+}
+
+.mock-progress {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-highest);
+  overflow: hidden;
+}
+
+.mock-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--md-secondary);
+}
+
+.mock-goal-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+}
+
+.mock-yield-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 0.76rem;
+}
+
+.yield-gain {
+  font-weight: 800;
+}
+
+.mock-schedule-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sched-chip {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface-variant);
+}
+
+.sched-chip.is-paid {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.sched-chip.is-current {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+/* Mockup 2: Gastos Fixos */
+.mock-expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mock-expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--md-surface-container-low);
+}
+
+[data-theme="dark"] .mock-expense-item {
+  background: var(--md-surface-container-high);
+}
+
+.mock-exp-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mock-exp-left strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.mock-exp-left span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--md-on-surface-variant);
+}
+
+.mock-exp-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mock-exp-right strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 3px;
+}
+
+.status-chip {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.status-chip.is-paid {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.status-chip.is-soon {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.status-chip.is-late {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.mock-exp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--md-surface-container);
+  font-size: 0.84rem;
+  color: var(--md-on-surface-variant);
+}
+
+[data-theme="dark"] .mock-exp-footer {
+  background: var(--md-surface-container-highest);
+}
+
+.mock-exp-footer strong {
+  font-size: 1rem;
+  color: var(--md-on-surface);
+}
+
+/* Mockup 3: Notificações Respeitosas */
+.mock-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-theme="dark"] .mock-segmented {
+  background: var(--md-surface-container-highest);
+}
+
+.mock-segmented span {
+  padding: 8px 6px;
+  border-radius: var(--radius-pill);
+  color: var(--md-on-surface-variant);
+}
+
+.mock-segmented span.is-active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.mock-reminder-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mock-slot-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+[data-theme="dark"] .mock-slot-card {
+  background: var(--md-surface-container-high);
+}
+
+.mock-slot-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-primary);
+  margin-bottom: 4px;
+}
+
+.mock-slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.mock-slot-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.45;
+}
+
+.mock-toggle-on {
+  width: 38px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--md-primary);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.mock-toggle-on::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--md-on-primary);
+}
+
+/* Mockup 4: Segurança de Cofre */
+.mock-vault-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.mock-vault-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mock-vault-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mock-vault-banner strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.mock-vault-banner span {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.mock-security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mock-sec-item {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+[data-theme="dark"] .mock-sec-item {
+  background: var(--md-surface-container-high);
+}
+
+.mock-sec-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.mock-sec-item strong {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--md-on-surface);
+}
+
+/* Mockup 5: Backup & Soberania */
+.mock-backup-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+[data-theme="dark"] .mock-backup-card {
+  background: var(--md-surface-container-high);
+}
+
+.mock-backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mock-backup-row strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.mock-backup-row span {
+  font-size: 0.76rem;
+  color: var(--md-on-surface-variant);
+}
+
+.mock-file-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container) !important;
+  flex-shrink: 0;
+}
+
+.mock-formats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.format-chip {
+  flex: 1;
+  min-width: 96px;
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .format-chip {
+  background: var(--md-surface-container-highest);
+}
+
+/* ==========================================================================
+   C. Vitrine Estática das Paletas Clássicas Padrão (Swatches Bicolores M3)
+   ========================================================================== */
+
+.classic-themes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .classic-themes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.classic-theme-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.classic-theme-card:hover {
+  transform: translateY(-2px);
+  background: var(--md-surface-container);
+}
+
+/* Swatch circular bicolor: metade Claro (esquerda/topo), metade Escuro (direita/baixo) */
+.bicolor-swatch {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw-light) 0%, var(--sw-light) 50%, var(--sw-dark) 50%, var(--sw-dark) 100%);
+  box-shadow: var(--elevation-1);
+  flex-shrink: 0;
+}
+
+.classic-theme-info h3 {
+  margin: 0 0 3px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+}
+
+.classic-theme-info > span {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.35;
+}
+
+.classic-theme-modes {
+  margin-top: 8px;
+  display: inline-block !important;
+  font-size: 0.7rem !important;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+.themes-footnote {
+  max-width: 620px;
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--md-on-surface-variant);
+}
+
+/* ==========================================================================
+   D. Bloco Editorial Curto (Projeto Independente)
+   ========================================================================== */
+
+.editorial-block {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.editorial-text {
+  margin: 0 0 28px;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--md-on-surface-variant);
+}
+
+.editorial-text strong {
+  color: var(--md-on-surface);
+}
+
+.editorial-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   E. Seção Comunidade & Suporte (Superfície Tonal M3)
+   ========================================================================== */
+
+.community-box {
+  background: var(--md-surface-container);
+  border-radius: var(--radius-xl);
+  padding: 34px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+@media (min-width: 820px) {
+  .community-box {
+    flex-direction: row;
+    align-items: center;
+    padding: 42px 40px;
+  }
+}
+
+.community-copy {
+  flex: 1;
+}
+
+.community-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.community-box p {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+  max-width: 58ch;
+}
+
+.contact-email-link {
+  font-weight: 700;
+  color: var(--md-primary);
+  word-break: break-word;
+}
+
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.community-mascot {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(209, 52, 43, 0.16));
+}
+
+/* ==========================================================================
+   Páginas Legais (privacidade.html & termos.html)
+   ========================================================================== */
+
+.legal-hero {
+  padding: 48px 0 36px;
+  background: var(--md-surface-container-low);
+}
+
+.legal-hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+}
+
+.legal-content {
+  padding: 44px 0 72px;
+  max-width: 820px;
+}
+
+.legal-callout {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.legal-callout > strong:first-child {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.legal-callout strong {
+  font-weight: 700;
+}
+
+.legal-toc {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 36px;
+}
+
+.legal-toc h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.legal-section {
+  margin-bottom: 36px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.legal-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+}
+
+.legal-section p {
+  margin: 0 0 12px;
+  font-weight: 400;
+  color: var(--md-on-surface-variant);
+}
+
+.legal-section ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  font-weight: 400;
+  color: var(--md-on-surface-variant);
+  display: grid;
+  gap: 8px;
+}
+
+.legal-section strong {
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.legal-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: var(--radius-lg);
+  background: var(--md-surface-container-low);
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--md-surface-container-highest);
+}
+
+.legal-table th {
+  background: var(--md-surface-container);
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.legal-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   Footer (Superfície Tonal M3)
+   ========================================================================== */
+
+.site-footer {
+  background: var(--md-surface-container-low);
+  padding: 48px 0 36px;
+  font-size: 0.92rem;
+  color: var(--md-on-surface-variant);
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .footer-top {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+
+.footer-links a {
+  color: var(--md-on-surface);
+  font-weight: 600;
+}
+
+.footer-disclaimer {
+  margin-top: 4px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--md-surface-container);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 480px) {
+  .mock-security-grid {
+    grid-template-columns: 1fr;
+  }
+}

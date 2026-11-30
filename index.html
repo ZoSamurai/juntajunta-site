@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JuntaJunta — Planeje antes, compre à vista e controle suas contas 100% offline</title>
+  <meta name="description" content="Organizador financeiro pessoal 100% offline, sem anúncios e sem mensalidades. Planeje caixinhas em Juntamentos, controle gastos fixos e receba lembretes respeitosos com a ajuda do JuJu.">
+  <meta name="theme-color" content="#D1342B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JuntaJunta — Saia do sufoco das parcelas e organize sua vida financeira">
+  <meta property="og:description" content="100% offline, sem anúncios e feito no Brasil. Controle gastos fixos, planeje Juntamentos e proteja suas finanças no cofre local do seu celular.">
+  <meta property="og:image" content="./assets/img/juju-icon.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/img/juju-logo.svg">
+  <link rel="apple-touch-icon" href="./assets/img/juju-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Header / Navbar fixa -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="JuntaJunta — Página inicial">
+        <img class="brand-logo" src="./assets/img/juju-logo.svg" alt="Mascote JuJu do JuntaJunta" width="44" height="32">
+        <span>JuntaJunta</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#temas">Temas</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="./privacidade.html">Privacidade</a>
+        <a href="#comunidade">Suporte</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema do site">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
+      <a href="#recursos">Recursos</a>
+      <a href="#temas">Temas</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="./privacidade.html">Privacidade</a>
+      <a href="./termos.html">Termos de Uso</a>
+      <a href="#comunidade">Suporte &amp; Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ====================================================================
+         A. HERO SECTION — Proposta de Valor Direta & Humana
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>100% Offline • Sem Anúncios • Feito no Brasil</span>
+          </div>
+
+          <h1>Saia do sufoco das parcelas. Planeje antes, compre à vista e mantenha suas contas no controle.</h1>
+
+          <p class="hero-subtitle">
+            O <strong>JuntaJunta</strong> é um organizador financeiro pessoal que funciona direto no seu celular, sem precisar conectar conta bancária, sem servidores olhando seus gastos e com a companhia do mascote <strong>JuJu</strong> para transformar cada meta em conquista real.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-filled" href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer" aria-label="Baixar JuntaJunta na Google Play">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.997.61-1.335zm1.404-.695l11.27 6.34-2.823 2.824L5.014 1.119zM17.34 8.053l3.157 1.776c.88.495.88 1.847 0 2.342l-3.157 1.776-3.133-3.133 3.133-2.761zM5.014 22.881l8.447-9.164 2.823 2.824-11.27 6.34z"/>
+              </svg>
+              <span>Baixar na Google Play</span>
+            </a>
+
+            <a class="btn btn-tonal" href="#recursos">
+              <span>Explorar recursos ↓</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Sem senha bancária
+            </span>
+            <span class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg>
+              Zero anúncios
+            </span>
+            <span class="trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Seus dados no seu aparelho
+            </span>
+          </div>
+        </div>
+
+        <!-- Visual do Hero: Mockup interativo com hierarquia tonal M3 -->
+        <div class="hero-mockup-wrap" aria-label="Prévia interativa da tela principal do JuntaJunta">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <div class="phone-topbar">
+              <div class="phone-app-id">
+                <img src="./assets/img/juju-logo.svg" alt="" width="34" height="25">
+                <div>
+                  <span class="phone-app-title">Visão Mensal</span>
+                  <span class="phone-app-month">Novembro • 2026</span>
+                </div>
+              </div>
+              <span class="phone-status-chip">Offline</span>
+            </div>
+
+            <!-- Card de Saldo em Caixa -->
+            <div class="hero-balance-card">
+              <div class="hero-balance-top">
+                <span>Saldo em Caixa</span>
+                <span class="hero-balance-badge" id="hero-balance-status">No azul</span>
+              </div>
+              <div class="hero-balance-value" id="hero-balance-value">R$ 2.180,00</div>
+
+              <div class="flow-ratio">
+                <div class="flow-bar" aria-label="Proporção entre entradas e saídas do mês">
+                  <div class="flow-bar-in" id="hero-flow-in" style="width: 65%;"></div>
+                  <div class="flow-bar-out" id="hero-flow-out" style="width: 35%;"></div>
+                </div>
+                <div class="flow-legend">
+                  <span class="flow-in-text">
+                    <i class="dot-in" aria-hidden="true"></i>
+                    Entradas: <strong id="hero-in-value">R$ 4.650,00</strong>
+                  </span>
+                  <span class="flow-out-text">
+                    <i class="dot-out" aria-hidden="true"></i>
+                    Saídas: <strong id="hero-out-value">R$ 2.470,00</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atalhos rápidos interativos -->
+            <div class="quick-actions" role="group" aria-label="Simular lançamento rápido no mockup">
+              <button type="button" class="qa-btn qa-income" id="hero-sim-income">
+                <span>+ Entrada</span>
+                <small>+ R$ 250</small>
+              </button>
+              <button type="button" class="qa-btn qa-expense" id="hero-sim-expense">
+                <span>− Saída</span>
+                <small>− R$ 120</small>
+              </button>
+              <button type="button" class="qa-btn qa-reset" id="hero-sim-reset" aria-label="Restaurar valores de exemplo" title="Restaurar exemplo">
+                <span>↺</span>
+                <small>Zerar</small>
+              </button>
+            </div>
+
+            <!-- Resumo de movimentações recentes -->
+            <div class="mini-feed">
+              <div class="mini-feed-header">
+                <span>Próximos do mês</span>
+                <span class="mini-feed-hint">Toque acima para testar</span>
+              </div>
+              <div class="mini-tx">
+                <div class="mini-tx-left">
+                  <span class="mini-tx-emoji" aria-hidden="true">💻</span>
+                  <div>
+                    <strong>Caixinha: Notebook à vista</strong>
+                    <span>Parcela 7/10 • Juntamento</span>
+                  </div>
+                </div>
+                <span class="mini-tx-val is-in">R$ 350,00</span>
+              </div>
+              <div class="mini-tx">
+                <div class="mini-tx-left">
+                  <span class="mini-tx-emoji" aria-hidden="true">🏠</span>
+                  <div>
+                    <strong>Aluguel + Condomínio</strong>
+                    <span>Gasto Fixo • Pago dia 05</span>
+                  </div>
+                </div>
+                <span class="mini-tx-val is-out">− R$ 1.450,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         B. VITRINE DAS FUNCIONALIDADES REAIS DO APP
+         ==================================================================== -->
+    <section id="recursos" class="section section-tonal scroll-target">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">O app no seu dia a dia</span>
+          <h2 class="section-title">Tudo o que você precisa para respirar aliviado no fim do mês</h2>
+          <p class="section-desc">
+            Cada tela do JuntaJunta foi desenhada para tirar o peso da organização financeira, sem planilhas complicadas e sem jargão de banco.
+          </p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- 1. Juntamentos -->
+          <article class="showcase-row">
+            <div class="showcase-copy">
+              <span class="feature-tag">01 • Juntamentos</span>
+              <h3>Planeje objetivos à vista ou acompanhe parcelas até zerar</h3>
+              <p>
+                No JuntaJunta, você separa claramente o que é <strong>Caixinha</strong> para juntar dinheiro e comprar à vista com desconto do que é <strong>Parcelamento ou Dívida</strong> para acompanhar o que falta quitar sem perder o controle.
+              </p>
+              <ul class="feature-bullets">
+                <li><strong>Cronograma mês a mês:</strong> dê baixa em cada aporte, pule um mês se apertar ou amortize parcelas para terminar antes.</li>
+                <li><strong>Saldo real com rendimentos:</strong> registre o valor atualizado do seu cofrinho ou CDI e veja quanto o rendimento já adiantou da sua meta.</li>
+                <li><strong>Renegociação sem estresse:</strong> ajuste prazo ou valor mensal quando sua realidade mudar, sem perder o histórico.</li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="ui-mockup">
+                <div class="ui-mockup-head">
+                  <strong>Juntamentos</strong>
+                  <span class="ui-pill">2 ativos</span>
+                </div>
+
+                <div class="mock-goal-card">
+                  <div class="mock-goal-top">
+                    <div class="mock-goal-id">
+                      <span class="mock-emoji" aria-hidden="true">💻</span>
+                      <div>
+                        <strong>Notebook à vista</strong>
+                        <span class="mock-badge badge-savings">Caixinha</span>
+                      </div>
+                    </div>
+                    <span class="mock-pct">72%</span>
+                  </div>
+                  <div class="mock-progress">
+                    <div class="mock-progress-fill" style="width: 72%;"></div>
+                  </div>
+                  <div class="mock-goal-meta">
+                    <span>Guardado: <strong>R$ 2.520,00</strong></span>
+                    <span>Alvo: R$ 3.500,00</span>
+                  </div>
+                  <div class="mock-yield-strip">
+                    <span>📈 Saldo real no cofrinho: <strong>R$ 2.614,80</strong></span>
+                    <span class="yield-gain">+ R$ 94,80</span>
+                  </div>
+                </div>
+
+                <div class="mock-goal-card">
+                  <div class="mock-goal-top">
+                    <div class="mock-goal-id">
+                      <span class="mock-emoji" aria-hidden="true">🛠️</span>
+                      <div>
+                        <strong>Reforma da Cozinha</strong>
+                        <span class="mock-badge badge-debt">Parcelamento</span>
+                      </div>
+                    </div>
+                    <span class="mock-pct is-muted">4/6</span>
+                  </div>
+                  <div class="mock-schedule-row">
+                    <span class="sched-chip is-paid">Ago ✓</span>
+                    <span class="sched-chip is-paid">Set ✓</span>
+                    <span class="sched-chip is-paid">Out ✓</span>
+                    <span class="sched-chip is-current">Nov • R$ 420</span>
+                    <span class="sched-chip">Dez</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Gastos Fixos -->
+          <article class="showcase-row is-reversed">
+            <div class="showcase-copy">
+              <span class="feature-tag">02 • Gastos Fixos</span>
+              <h3>Suas contas recorrentes organizadas e sem surpresas</h3>
+              <p>
+                Aluguel, internet, energia, academia e assinaturas em um só lugar. Saiba exatamente quanto do seu salário já está comprometido antes mesmo de o mês virar.
+              </p>
+              <ul class="feature-bullets">
+                <li><strong>Alertas claros e sem poluição:</strong> veja rapidamente o que já foi pago, o que vence nos próximos dias e o que está pendente.</li>
+                <li><strong>Baixa flexível:</strong> debite direto do saldo em caixa ou marque apenas no histórico mensal quando a conta já foi paga por fora.</li>
+                <li><strong>Histórico por competência:</strong> altere o valor de um mês específico, como a conta de energia elétrica, sem bagunçar os meses anteriores.</li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="ui-mockup">
+                <div class="ui-mockup-head">
+                  <strong>Gastos Fixos • Novembro</strong>
+                  <span class="ui-pill">4 de 6 pagos</span>
+                </div>
+
+                <div class="mock-expense-list">
+                  <div class="mock-expense-item">
+                    <div class="mock-exp-left">
+                      <span class="mock-emoji" aria-hidden="true">🏠</span>
+                      <div>
+                        <strong>Aluguel</strong>
+                        <span>Vence dia 05 • Debitado no caixa</span>
+                      </div>
+                    </div>
+                    <div class="mock-exp-right">
+                      <strong>R$ 1.450,00</strong>
+                      <span class="status-chip is-paid">Pago</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-expense-item">
+                    <div class="mock-exp-left">
+                      <span class="mock-emoji" aria-hidden="true">🌐</span>
+                      <div>
+                        <strong>Internet Fibra</strong>
+                        <span>Vence dia 15 • Próximo vencimento</span>
+                      </div>
+                    </div>
+                    <div class="mock-exp-right">
+                      <strong>R$ 119,90</strong>
+                      <span class="status-chip is-soon">Vence em 2d</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-expense-item">
+                    <div class="mock-exp-left">
+                      <span class="mock-emoji" aria-hidden="true">⚡</span>
+                      <div>
+                        <strong>Energia Elétrica</strong>
+                        <span>Vence dia 10 • Valor ajustável</span>
+                      </div>
+                    </div>
+                    <div class="mock-exp-right">
+                      <strong>R$ 184,30</strong>
+                      <span class="status-chip is-late">Em atraso</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-exp-footer">
+                  <span>Comprometido no mês</span>
+                  <strong>R$ 2.154,20</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Notificações Respeitosas -->
+          <article class="showcase-row">
+            <div class="showcase-copy">
+              <span class="feature-tag">03 • Lembretes Respeitosos</span>
+              <h3>Notificações no seu ritmo, sem encher sua barra de avisos</h3>
+              <p>
+                Ninguém aguenta aplicativo apitando toda hora. No JuntaJunta, você escolhe exatamente a frequência que combina com a sua rotina, com tudo agendado localmente e sem servidor de notificações.
+              </p>
+              <ul class="feature-bullets">
+                <li><strong>Diário, uma vez ao dia:</strong> um único aviso gentil no horário que você preferir.</li>
+                <li><strong>Múltiplos horários:</strong> para quem gosta de anotar gastos no almoço e no fim do dia.</li>
+                <li><strong>Modo Mensal, duas vezes no mês:</strong> primeiro lembrete entre os dias 1 e 15 e segundo entre os dias 15 e 30, feito para quem só acerta as contas no início e no fim do mês.</li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="ui-mockup">
+                <div class="ui-mockup-head">
+                  <strong>Lembretes Locais</strong>
+                  <span class="ui-pill is-accent">Sem incômodo</span>
+                </div>
+
+                <div class="mock-segmented" role="presentation">
+                  <span>Diário 1x</span>
+                  <span>Múltiplos</span>
+                  <span class="is-active">Mensal 2x</span>
+                </div>
+
+                <div class="mock-reminder-slots">
+                  <div class="mock-slot-card">
+                    <div class="mock-slot-badge">1º Ciclo • Dias 1 a 15</div>
+                    <div class="mock-slot-row">
+                      <strong>Dia 05 às 09:00</strong>
+                      <span class="mock-toggle-on" aria-hidden="true"></span>
+                    </div>
+                    <p>“Início de ciclo financeiro! Confira seus gastos fixos e caixinhas do mês.”</p>
+                  </div>
+
+                  <div class="mock-slot-card">
+                    <div class="mock-slot-badge">2º Ciclo • Dias 15 a 30</div>
+                    <div class="mock-slot-row">
+                      <strong>Dia 20 às 19:30</strong>
+                      <span class="mock-toggle-on" aria-hidden="true"></span>
+                    </div>
+                    <p>“Balanço e revisão de metas! Veja quanto sobrou no caixa antes de fechar o mês.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Segurança de Cofre -->
+          <article id="seguranca" class="showcase-row is-reversed scroll-target">
+            <div class="showcase-copy">
+              <span class="feature-tag">04 • Segurança de Cofre</span>
+              <h3>Seus números ficam trancados no seu celular, não na nuvem de terceiros</h3>
+              <p>
+                Sua vida financeira não deveria alimentar algoritmos nem servidores desconhecidos. No JuntaJunta, o banco de dados inteiro vive cifrado no seu próprio aparelho com proteção de nível bancário.
+              </p>
+              <ul class="feature-bullets">
+                <li><strong>Cofre SQLCipher AES-256:</strong> todo o banco SQLite local é criptografado em disco.</li>
+                <li><strong>Chave protegida por hardware:</strong> gerenciada pelo <strong>Android Keystore</strong> do dispositivo.</li>
+                <li><strong>Bloqueio por Biometria:</strong> impressão digital ou reconhecimento facial para abrir o app.</li>
+                <li><strong>Integridade contábil HMAC-SHA256:</strong> cálculos exatos em centavos inteiros com trilha de auditoria verificável.</li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="ui-mockup">
+                <div class="ui-mockup-head">
+                  <strong>Cofre do Aparelho</strong>
+                  <span class="ui-pill is-green">Integridade OK</span>
+                </div>
+
+                <div class="mock-vault-banner">
+                  <div class="mock-vault-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Banco Criptografado Ativo</strong>
+                    <span>Zero servidores • Zero rastreadores</span>
+                  </div>
+                </div>
+
+                <div class="mock-security-grid">
+                  <div class="mock-sec-item">
+                    <span class="mock-sec-label">Criptografia</span>
+                    <strong>SQLCipher AES-256</strong>
+                  </div>
+                  <div class="mock-sec-item">
+                    <span class="mock-sec-label">Custódia da Chave</span>
+                    <strong>Android Keystore</strong>
+                  </div>
+                  <div class="mock-sec-item">
+                    <span class="mock-sec-label">Acesso Rápido</span>
+                    <strong>Biometria Local</strong>
+                  </div>
+                  <div class="mock-sec-item">
+                    <span class="mock-sec-label">Livro-Razão</span>
+                    <strong>HMAC-SHA256</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Soberania de Dados & Backup -->
+          <article class="showcase-row">
+            <div class="showcase-copy">
+              <span class="feature-tag">05 • Soberania de Dados &amp; Backup</span>
+              <h3>Você é dono absoluto dos seus arquivos, hoje e sempre</h3>
+              <p>
+                Trocou de celular ou quer guardar uma cópia de segurança? Você não fica refém de nenhuma plataforma. Exporte, importe ou sincronize com total controle.
+              </p>
+              <ul class="feature-bullets">
+                <li><strong>Snapshots <code>.jujucry</code> com Senha Mestra:</strong> arquivo cifrado com <code>AES-256-GCM</code> para guardar no seu gerenciador de senhas, pendrive ou computador.</li>
+                <li><strong>Backup automático no Google Drive:</strong> sincronização opcional na pasta privada oculta <code>appDataFolder</code> da sua própria conta Google, sem acesso a nenhum outro arquivo seu.</li>
+                <li><strong>Portabilidade real:</strong> importe e exporte extratos em <code>.ofx</code> e planilhas <code>.csv</code> direto no aparelho.</li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="ui-mockup">
+                <div class="ui-mockup-head">
+                  <strong>Gestão de Dados</strong>
+                  <span class="ui-pill">100% seu</span>
+                </div>
+
+                <div class="mock-backup-card">
+                  <div class="mock-backup-row">
+                    <div>
+                      <strong>Google Drive • appDataFolder</strong>
+                      <span>Pasta privada oculta • Cifrado antes do envio</span>
+                    </div>
+                    <span class="status-chip is-paid">Sincronizado</span>
+                  </div>
+                </div>
+
+                <div class="mock-backup-card">
+                  <div class="mock-backup-row">
+                    <div>
+                      <strong>Snapshot Local</strong>
+                      <span>Protegido pela sua Senha Mestra</span>
+                    </div>
+                    <span class="mock-file-badge">.jujucry</span>
+                  </div>
+                </div>
+
+                <div class="mock-formats-row">
+                  <span class="format-chip">Extrato .OFX</span>
+                  <span class="format-chip">Planilha .CSV</span>
+                  <span class="format-chip">Cofre .JUJUCRY</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         C. VITRINE ESTÁTICA DAS PALETAS CLÁSSICAS PADRÃO
+         ==================================================================== -->
+    <section id="temas" class="section scroll-target">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Visual em Material Design 3</span>
+          <h2 class="section-title">Deixe o aplicativo com a sua cara</h2>
+          <p class="section-desc">
+            Organizar as contas não precisa ter cara de planilha cinza. Escolha entre as paletas clássicas padrão nos modos claro e escuro.
+          </p>
+        </div>
+
+        <div class="classic-themes-grid" aria-label="Amostras das paletas clássicas do JuntaJunta">
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #D1342B; --sw-dark: #FD7056;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>JuntaJunta</h3>
+              <span>Coral Vibrante &amp; Azul Aço</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #107C41; --sw-dark: #6CDBAC;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Verde Esmeralda</h3>
+              <span>Verde &amp; Cinza Neutro</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #6750A4; --sw-dark: #D3BBFF;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Roxo Ametista</h3>
+              <span>Roxo &amp; Lavanda</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #0061A4; --sw-dark: #99CBFF;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Azul Safira</h3>
+              <span>Azul Real &amp; Celeste</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #C05621; --sw-dark: #FFB68C;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Laranja Sunset</h3>
+              <span>Laranja &amp; Âmbar</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #9B4062; --sw-dark: #FFB1C8;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Rosa Carmim</h3>
+              <span>Rosa &amp; Carmim</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #006972; --sw-dark: #4CD9E7;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Ciano Turquesa</h3>
+              <span>Turquesa &amp; Ciano</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+
+          <article class="classic-theme-card">
+            <div class="bicolor-swatch" style="--sw-light: #7B5800; --sw-dark: #FABD44;" aria-hidden="true"></div>
+            <div class="classic-theme-info">
+              <h3>Dourado Ouro</h3>
+              <span>Dourado &amp; Ouro Nobre</span>
+              <span class="classic-theme-modes">Claro • Escuro</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="themes-footnote">
+          Além das paletas clássicas gratuitas, o aplicativo conta com uma coleção de temas temáticos especiais desbloqueáveis no <strong>JuntaJunta Completo</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         D. BLOCO EDITORIAL CURTO — Projeto Independente
+         ==================================================================== -->
+    <section class="section section-tonal">
+      <div class="container">
+        <div class="editorial-block">
+          <span class="section-eyebrow">Um Projeto Independente</span>
+          <h2 class="section-title">Gratuito para usar, sem mensalidades e sem anúncios.</h2>
+          <p class="editorial-text">
+            Você pode usar o JuntaJunta gratuitamente pelo tempo que quiser, com toda a segurança do cofre local encriptado e controle de gastos. Se quiser apoiar o projeto e liberar metas ilimitadas, backup automático no Google Drive e toda a coleção de temas, basta desbloquear o <strong>JuntaJunta Completo</strong> por um pagamento único de <strong>R$ 69,90</strong> direto dentro do app.
+          </p>
+          <div class="editorial-actions">
+            <a class="btn btn-filled" href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.997.61-1.335zm1.404-.695l11.27 6.34-2.823 2.824L5.014 1.119zM17.34 8.053l3.157 1.776c.88.495.88 1.847 0 2.342l-3.157 1.776-3.133-3.133 3.133-2.761zM5.014 22.881l8.447-9.164 2.823 2.824-11.27 6.34z"/>
+              </svg>
+              <span>Baixar na Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         E. COMUNIDADE, SUPORTE E CONTATO DIRETO
+         ==================================================================== -->
+    <section id="comunidade" class="section scroll-target">
+      <div class="container">
+        <div class="community-box">
+          <img class="community-mascot" src="./assets/img/juju-comemorando.png" alt="Mascote JuJu comemorando com confetes" width="112" height="112" loading="lazy">
+          <div class="community-copy">
+            <h2>Comunidade, Suporte e Contato Direto</h2>
+            <p>
+              Encontrou algum bug, quer sugerir um novo tema para o JuJu ou precisa de ajuda? Fale diretamente conosco pelo GitHub Issues ou por e-mail:
+              <a class="contact-email-link" href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a>.
+            </p>
+          </div>
+
+          <div class="community-actions">
+            <a class="btn btn-filled" href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">Abrir Issue no GitHub</a>
+            <a class="btn btn-tonal" href="mailto:juntajunta.app@gmail.com">Enviar E-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Completo -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="./index.html">
+          <img class="brand-logo" src="./assets/img/juju-logo.svg" alt="Mascote JuJu" width="38" height="28">
+          <span>JuntaJunta</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer">Baixar na Google Play</a>
+          <a href="./privacidade.html">Política de Privacidade</a>
+          <a href="./termos.html">Termos de Uso</a>
+          <a href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Aviso Legal:</strong> O JuntaJunta <code>com.zosamurai.juntajunta</code> é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é instituição financeira, não é banco, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Gabriel Victor de Paula • JuntaJunta</span>
+        <span>Contato oficial: <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
