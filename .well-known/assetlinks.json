@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zosamurai.juntajunta",
+      "sha256_cert_fingerprints": [
+        "10:78:5D:EB:E9:EA:5E:6A:BF:75:BF:DD:83:A4:C5:57:3A:1C:F4:12:FD:15:A0:CD:91:D1:58:F5:51:0A:8E:6F"
+      ]
+    }
+  }
+]

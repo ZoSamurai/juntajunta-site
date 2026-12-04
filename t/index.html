@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrir planejamento no JuntaJunta</title>
+  <meta name="description" content="Você recebeu um planejamento compartilhado do JuntaJunta. Abra direto no aplicativo ou baixe gratuitamente na Google Play.">
+  <meta name="theme-color" content="#D1342B">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Planejamento compartilhado • JuntaJunta">
+  <meta property="og:description" content="Toque para importar esta caixinha direto no JuntaJunta — seu cofre financeiro 100% offline.">
+  <meta property="og:image" content="https://zosamurai.github.io/juntajunta-site/assets/img/juju-icon.png">
+  <link rel="icon" type="image/png" href="../assets/img/juju-logo.png">
+  <link rel="apple-touch-icon" href="../assets/img/juju-icon.png">
+  <style>
+    :root {
+      --primary: #D1342B;
+      --primary-hover: #B72B23;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFDAD6;
+      --on-primary-container: #410002;
+      --secondary: #1F6E9C;
+      --secondary-container: #D3E6F6;
+      --on-secondary-container: #001E30;
+      --surface: #FFF8F7;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F7ECEA;
+      --on-surface: #231918;
+      --on-surface-variant: #534341;
+      --outline: #E5CECB;
+      --shadow: 0 14px 36px rgba(35, 25, 24, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #FF8A7A;
+        --primary-hover: #FFA194;
+        --on-primary: #4A0805;
+        --primary-container: #691712;
+        --on-primary-container: #FFDAD6;
+        --secondary: #8CCBF2;
+        --secondary-container: #0F4B6E;
+        --on-secondary-container: #D3E6F6;
+        --surface: #1A1110;
+        --surface-card: #241918;
+        --surface-subtle: #2F2120;
+        --on-surface: #F4DDDA;
+        --on-surface-variant: #D8C2BF;
+        --outline: #4B3836;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(31, 110, 156, 0.14), transparent 46%),
+        radial-gradient(circle at bottom left, rgba(209, 52, 43, 0.14), transparent 48%),
+        var(--surface);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface-card);
+      border: 1px solid var(--outline);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .mascot {
+      width: 108px;
+      height: auto;
+      display: block;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 8px 16px rgba(209, 52, 43, 0.18));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      line-height: 1.24;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 22px;
+    }
+
+    .status-pill {
+      display: none;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .status-pill.visible {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .btn-text {
+      background: transparent;
+      color: var(--secondary);
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+
+    .privacy-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .privacy-note strong {
+      color: var(--on-surface);
+    }
+
+    .footer-links {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="mascot" src="../assets/img/juju-logo.png" alt="Mascote JuJu do JuntaJunta" width="108" height="80">
+    <span class="badge">Planejamento Compartilhado</span>
+
+    <h1>Abrir no JuntaJunta</h1>
+    <p class="subtitle">
+      Alguém compartilhou uma caixinha planejada com você. Toque abaixo para revisar e importar no seu cofre offline.
+    </p>
+
+    <div id="statusPill" class="status-pill" role="status" aria-live="polite"></div>
+
+    <div class="actions">
+      <a id="openAppBtn" class="btn btn-primary" href="juntajunta://template">
+        Abrir no JuntaJunta
+      </a>
+
+      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer">
+        Baixar gratuitamente na Google Play
+      </a>
+
+      <button id="copyLinkBtn" class="btn btn-text" type="button">
+        Copiar link para colar no app
+      </button>
+    </div>
+
+    <div class="privacy-note">
+      <strong>Zero-Knowledge &amp; 100% offline:</strong> o conteúdo deste template viaja cifrado apenas no fragmento local do link (<code>#...</code>) e nunca é enviado para servidores. Funciona no <strong>JuntaJunta Gratuito</strong> e no <strong>JuntaJunta Completo</strong>.
+    </div>
+
+    <div class="footer-links">
+      <a href="../index.html">Conhecer o JuntaJunta</a> •
+      <a href="../privacidade.html">Privacidade</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+      var playStoreUrl = "https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta";
+      var openBtn = document.getElementById("openAppBtn");
+      var copyBtn = document.getElementById("copyLinkBtn");
+      var statusPill = document.getElementById("statusPill");
+
+      function showStatus(message) {
+        statusPill.textContent = message;
+        statusPill.classList.add("visible");
+      }
+
+      var encodedHash = encodeURIComponent(rawHash);
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+
+      if (rawHash) {
+        var androidIntentUrl =
+          "intent://template#Intent;" +
+          "scheme=juntajunta;" +
+          "package=com.zosamurai.juntajunta;" +
+          "S.d=" + encodedHash + ";" +
+          "S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";" +
+          "end";
+        var customSchemeUrl = "juntajunta://template#" + rawHash;
+        openBtn.href = isAndroid ? androidIntentUrl : customSchemeUrl;
+      } else {
+        openBtn.href = isAndroid
+          ? "intent://template#Intent;scheme=juntajunta;package=com.zosamurai.juntajunta;S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";end"
+          : "juntajunta://template";
+        showStatus("Nenhum código de template foi encontrado neste link. Peça para reenviarem o link completo.");
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var fullUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullUrl).then(function () {
+            showStatus("Link copiado! No JuntaJunta, toque em + > Importar planejamento compartilhado e cole o link.");
+          }).catch(function () {
+            showStatus("Copie o endereço da barra do navegador e cole no JuntaJunta.");
+          });
+        } else {
+          showStatus("Copie o endereço da barra do navegador e cole no JuntaJunta.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
