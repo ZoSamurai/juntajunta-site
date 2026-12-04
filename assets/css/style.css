@@ -1779,6 +1779,60 @@ code {
   border-bottom: none;
 }
 
+.legal-steps {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 8px;
+}
+
+.legal-step-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.legal-step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legal-step-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legal-step-card h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.legal-step-card p:last-child,
+.legal-step-card ul:last-child {
+  margin-bottom: 0;
+}
+
+.legal-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
 /* ==========================================================================
    Footer (Superfície Tonal M3)
    ========================================================================== */
