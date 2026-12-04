@@ -1,0 +1,24 @@
+{
+  "name": "juntajunta-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site oficial do JuntaJunta: landing page, documentos legais, hub de templates e blog (Astro SSG + GitHub Pages).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/verify-dist.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "node scripts/verify-dist.mjs",
+    "astro": "astro"
+  },
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^5.18.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,75 +1,41 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exclusão de Conta e Dados — JuntaJunta</title>
-  <meta name="description" content="Guia oficial de exclusão de dados locais, revogação de acesso OAuth da Conta Google e transparência de retenção do aplicativo JuntaJunta (desenvolvido por Gabriel de Paula), conforme as diretrizes da Google Play Store e a LGPD.">
-  <meta name="theme-color" content="#D1342B">
+---
+/**
+ * exclusao.html — conteúdo jurídico migrado sem alterações do site estático original.
+ * URL pública preservada: https://zosamurai.github.io/juntajunta-site/exclusao.html
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/site';
 
-  <link rel="icon" type="image/png" href="./assets/img/juju-logo.png">
-  <link rel="apple-touch-icon" href="./assets/img/juju-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script src="./assets/js/main.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+const links = [
+  { href: url('index.html#recursos'), label: 'Recursos' },
+  { href: url('index.html#temas'), label: 'Temas' },
+  { href: url('index.html#seguranca'), label: 'Segurança' },
+  { href: url('templates.html'), label: 'Templates' },
+  { href: url('blog.html'), label: 'Blog' },
+  { href: url('privacidade.html'), label: 'Privacidade', current: false },
+  { href: url('termos.html'), label: 'Termos de Uso', current: false },
+];
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="JuntaJunta — Página inicial">
-        <img class="brand-logo" src="./assets/img/juju-logo.png" alt="Mascote JuJu do JuntaJunta" width="44" height="32">
-        <span>JuntaJunta</span>
-      </a>
+const mobileLinks = [
+  { href: url('index.html'), label: 'Início' },
+  { href: url('index.html#recursos'), label: 'Recursos' },
+  { href: url('templates.html'), label: 'Templates' },
+  { href: url('blog.html'), label: 'Blog' },
+  { href: url('privacidade.html'), label: 'Política de Privacidade' },
+  { href: url('termos.html'), label: 'Termos de Uso' },
+  { href: url('exclusao.html'), label: 'Exclusão de Dados', current: true },
+  { href: 'https://github.com/ZoSamurai/juntajunta-site/issues', label: 'Suporte / Issues', external: true },
+];
+---
 
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="./index.html#recursos">Recursos</a>
-        <a href="./index.html#temas">Temas</a>
-        <a href="./index.html#seguranca">Segurança</a>
-        <a href="./privacidade.html">Privacidade</a>
-        <a href="./termos.html">Termos de Uso</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema do site">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-        </button>
-
-        <button id="menu-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
-      <a href="./index.html">Início</a>
-      <a href="./index.html#recursos">Recursos</a>
-      <a href="./privacidade.html">Política de Privacidade</a>
-      <a href="./termos.html">Termos de Uso</a>
-      <a href="./exclusao.html" aria-current="page">Exclusão de Dados</a>
-      <a href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">Suporte / Issues</a>
-    </nav>
-  </header>
+<BaseLayout
+  title={'Exclusão de Conta e Dados — JuntaJunta'}
+  description={'Guia oficial de exclusão de dados locais, revogação de acesso OAuth da Conta Google e transparência de retenção do aplicativo JuntaJunta (desenvolvido por Gabriel de Paula), conforme as diretrizes da Google Play Store e a LGPD.'}
+  path="exclusao.html"
+>
+  <Header links={links} mobileLinks={mobileLinks} />
 
   <main id="conteudo-principal">
     <section class="legal-hero">
@@ -217,34 +183,10 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <a class="brand" href="./index.html">
-          <img class="brand-logo" src="./assets/img/juju-logo.png" alt="Mascote JuJu" width="38" height="28">
-          <span>JuntaJunta</span>
-        </a>
-
-        <div class="footer-links">
-          <a href="./index.html">Página Inicial</a>
-          <a href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer">Baixar na Google Play</a>
-          <a href="./privacidade.html">Política de Privacidade</a>
-          <a href="./termos.html">Termos de Uso</a>
-          <a href="./exclusao.html" aria-current="page">Exclusão de Dados</a>
-          <a href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
-          <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a>
-        </div>
-      </div>
-
-      <div class="footer-disclaimer">
-        <strong>Aviso Legal:</strong> O JuntaJunta, identificado na Google Play Store pelo pacote com.zosamurai.juntajunta e desenvolvido por Gabriel de Paula, é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é banco, não é instituição financeira, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Gabriel de Paula • JuntaJunta</span>
-        <span>Privacidade garantida por arquitetura local.</span>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+  <Footer current="exclusao" copyrightName="Gabriel de Paula">
+    <Fragment slot="disclaimer">
+      <strong>Aviso Legal:</strong> O JuntaJunta, identificado na Google Play Store pelo pacote com.zosamurai.juntajunta e desenvolvido por Gabriel de Paula, é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é banco, não é instituição financeira, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
+    </Fragment>
+    <span slot="bottom">Privacidade garantida por arquitetura local.</span>
+  </Footer>
+</BaseLayout>

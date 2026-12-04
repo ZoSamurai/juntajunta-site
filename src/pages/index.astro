@@ -1,28 +1,81 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JuntaJunta — Planeje antes, compre à vista e controle suas contas 100% offline</title>
-  <meta name="description" content="Organizador financeiro pessoal 100% offline, sem anúncios e sem mensalidades. Planeje caixinhas em Juntamentos, controle gastos fixos e receba lembretes respeitosos com a ajuda do JuJu.">
-  <meta name="theme-color" content="#D1342B">
+---
+/**
+ * index.html — Landing Page oficial do JuntaJunta.
+ * Conteúdo, seções e cobertura de pré-lançamento (?preview=juju) migrados sem alterações.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, url, absoluteUrl } from '../lib/site';
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="JuntaJunta — Saia do sufoco das parcelas e organize sua vida financeira">
-  <meta property="og:description" content="100% offline, sem anúncios e feito no Brasil. Controle gastos fixos, planeje Juntamentos e proteja suas finanças no cofre local do seu celular.">
-  <meta property="og:image" content="./assets/img/juju-icon.png">
-  <meta property="og:locale" content="pt_BR">
+const links = [
+  { href: '#recursos', label: 'Recursos' },
+  { href: '#temas', label: 'Temas' },
+  { href: '#seguranca', label: 'Segurança' },
+  { href: url('templates.html'), label: 'Templates' },
+  { href: url('blog.html'), label: 'Blog' },
+  { href: url('privacidade.html'), label: 'Privacidade' },
+  { href: '#comunidade', label: 'Suporte' },
+];
 
-  <link rel="icon" type="image/png" href="./assets/img/juju-logo.png">
-  <link rel="apple-touch-icon" href="./assets/img/juju-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script src="./assets/js/main.js"></script>
-</head>
-<body>
+const mobileLinks = [
+  { href: '#recursos', label: 'Recursos' },
+  { href: '#temas', label: 'Temas' },
+  { href: '#seguranca', label: 'Segurança' },
+  { href: url('templates.html'), label: 'Templates' },
+  { href: url('blog.html'), label: 'Blog' },
+  { href: url('privacidade.html'), label: 'Privacidade' },
+  { href: url('termos.html'), label: 'Termos de Uso' },
+  { href: '#comunidade', label: 'Suporte & Contato' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'JuntaJunta',
+    alternateName: SITE.packageId,
+    operatingSystem: 'Android',
+    applicationCategory: 'FinanceApplication',
+    inLanguage: 'pt-BR',
+    description:
+      'Organizador financeiro pessoal 100% offline-first: caixinhas para comprar à vista, controle de parcelamentos e dívidas, gastos fixos, cofre local criptografado e backup soberano. Não é banco e não movimenta dinheiro real.',
+    url: absoluteUrl(''),
+    downloadUrl: SITE.playStoreUrl,
+    installUrl: SITE.playStoreUrl,
+    image: absoluteUrl(SITE.defaultOgImage),
+    author: { '@type': 'Person', name: SITE.author, url: SITE.linkedinUrl },
+    offers: [
+      { '@type': 'Offer', name: 'JuntaJunta Gratuito', price: '0.00', priceCurrency: 'BRL' },
+      {
+        '@type': 'Offer',
+        name: 'JuntaJunta Completo',
+        description: 'Pagamento único permanente via Google Play Store.',
+        price: '69.90',
+        priceCurrency: 'BRL',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'JuntaJunta',
+    url: absoluteUrl(''),
+    inLanguage: 'pt-BR',
+    publisher: { '@type': 'Person', name: SITE.author },
+  },
+];
+---
+
+<BaseLayout
+  title={'JuntaJunta — Planeje antes, compre à vista e controle suas contas 100% offline'}
+  description={'Organizador financeiro pessoal 100% offline, sem anúncios e sem mensalidades. Planeje caixinhas em Juntamentos, controle gastos fixos e receba lembretes respeitosos com a ajuda do JuJu.'}
+  ogTitle={'JuntaJunta — Saia do sufoco das parcelas e organize sua vida financeira'}
+  ogDescription={'100% offline, sem anúncios e feito no Brasil. Controle gastos fixos, planeje Juntamentos e proteja suas finanças no cofre local do seu celular.'}
+  path=""
+  jsonLd={jsonLd}
+>
+  <Fragment slot="before-skip">
   <!-- Cobertura de Pré-Lançamento (desbloqueio automático em 01/01/2027 ou via ?preview=juju / 5 cliques no JuJu) -->
   <div id="prelaunch-overlay" class="prelaunch-overlay" role="dialog" aria-modal="true" aria-labelledby="prelaunch-title">
     <div class="prelaunch-inner">
@@ -74,61 +127,10 @@
     </div>
   </div>
 
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  </Fragment>
 
   <!-- Header / Navbar fixa -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="JuntaJunta — Página inicial">
-        <img class="brand-logo" src="./assets/img/juju-logo.png" alt="Mascote JuJu do JuntaJunta" width="44" height="32">
-        <span>JuntaJunta</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#recursos">Recursos</a>
-        <a href="#temas">Temas</a>
-        <a href="#seguranca">Segurança</a>
-        <a href="./privacidade.html">Privacidade</a>
-        <a href="#comunidade">Suporte</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema do site">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-        </button>
-
-        <button id="menu-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
-      <a href="#recursos">Recursos</a>
-      <a href="#temas">Temas</a>
-      <a href="#seguranca">Segurança</a>
-      <a href="./privacidade.html">Privacidade</a>
-      <a href="./termos.html">Termos de Uso</a>
-      <a href="#comunidade">Suporte &amp; Contato</a>
-    </nav>
-  </header>
+  <Header links={links} mobileLinks={mobileLinks} />
 
   <main id="conteudo-principal">
     <!-- ====================================================================
@@ -780,33 +782,10 @@
   </main>
 
   <!-- Footer Completo -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <a class="brand" href="./index.html">
-          <img class="brand-logo" src="./assets/img/juju-logo.png" alt="Mascote JuJu" width="38" height="28">
-          <span>JuntaJunta</span>
-        </a>
-
-        <div class="footer-links">
-          <a href="https://play.google.com/store/apps/details?id=com.zosamurai.juntajunta" target="_blank" rel="noopener noreferrer">Baixar na Google Play</a>
-          <a href="./privacidade.html">Política de Privacidade</a>
-          <a href="./termos.html">Termos de Uso</a>
-          <a href="./exclusao.html">Exclusão de Dados</a>
-          <a href="https://github.com/ZoSamurai/juntajunta-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
-          <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a>
-        </div>
-      </div>
-
-      <div class="footer-disclaimer">
-        <strong>Aviso Legal:</strong> O JuntaJunta <code>com.zosamurai.juntajunta</code> é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é instituição financeira, não é banco, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Gabriel Victor de Paula • JuntaJunta</span>
-        <span>Contato oficial: <a href="mailto:juntajunta.app@gmail.com">juntajunta.app@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+  <Footer showHome={false}>
+    <Fragment slot="disclaimer">
+      <strong>Aviso Legal:</strong> O JuntaJunta <code>com.zosamurai.juntajunta</code> é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é instituição financeira, não é banco, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
+    </Fragment>
+    <span slot="bottom">Contato oficial: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+  </Footer>
+</BaseLayout>

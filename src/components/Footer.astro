@@ -1,0 +1,55 @@
+---
+/**
+ * Footer M3 tonal — links institucionais, Aviso Legal obrigatório e rodapé.
+ * O texto do aviso e a nota final podem ser sobrescritos por página (slots)
+ * para preservar integralmente o conteúdo jurídico das páginas legais.
+ */
+import { SITE, url } from '../lib/site';
+
+export interface Props {
+  /** Exibe o link "Página Inicial" (todas as páginas internas). */
+  showHome?: boolean;
+  /** Página atual, para marcar `aria-current` no link correspondente. */
+  current?: 'privacidade' | 'termos' | 'exclusao' | 'templates' | 'blog';
+  copyrightName?: string;
+}
+
+const { showHome = true, current, copyrightName = 'Gabriel Victor de Paula' } = Astro.props;
+const ariaCurrent = (key: Props['current']) => (current === key ? 'page' : undefined);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href={url('index.html')}>
+        <img class="brand-logo" src={url('assets/img/juju-logo.png')} alt="Mascote JuJu" width="38" height="28">
+        <span>JuntaJunta</span>
+      </a>
+
+      <div class="footer-links">
+        {showHome && <a href={url('index.html')}>Página Inicial</a>}
+        <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer">Baixar na Google Play</a>
+        <a href={url('templates.html')} aria-current={ariaCurrent('templates')}>Templates</a>
+        <a href={url('blog.html')} aria-current={ariaCurrent('blog')}>Blog</a>
+        <a href={url('privacidade.html')} aria-current={ariaCurrent('privacidade')}>Política de Privacidade</a>
+        <a href={url('termos.html')} aria-current={ariaCurrent('termos')}>Termos de Uso</a>
+        <a href={url('exclusao.html')} aria-current={ariaCurrent('exclusao')}>Exclusão de Dados</a>
+        <a href={SITE.issuesUrl} target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <slot name="disclaimer">
+        <strong>Aviso Legal:</strong> O JuntaJunta, identificado na Google Play Store pelo pacote com.zosamurai.juntajunta, é exclusivamente uma ferramenta offline de organização financeira pessoal. <strong>Não é banco, não é instituição financeira, não realiza transferências, não movimenta dinheiro real e não oferece crédito ou investimentos.</strong>
+      </slot>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 {copyrightName} • JuntaJunta</span>
+      <slot name="bottom">
+        <span>Privacidade garantida por arquitetura local.</span>
+      </slot>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,179 @@
+---
+/**
+ * templates.html — Hub / Lojinha de Templates Oficiais do JuntaJunta.
+ * Catálogo: src/data/templates.json (validado em build por src/lib/templates.ts).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { templates, CATEGORIAS } from '../lib/templates';
+import { SITE, url, absoluteUrl, slugify } from '../lib/site';
+
+const categorias = CATEGORIAS.map((nome) => ({
+  nome,
+  slug: slugify(nome),
+  total: templates.filter((t) => t.categoria === nome).length,
+}));
+
+const title = 'Templates Gratuitos de Caixinhas e Quitação de Dívidas — JuntaJunta';
+const description =
+  'Planejamentos prontos e gratuitos para importar no JuntaJunta: reserva de emergência, IPVA e IPTU, viagem, celular à vista e quitação de dívidas. Sem dados pessoais.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Templates oficiais do JuntaJunta',
+    description,
+    url: absoluteUrl('templates.html'),
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'JuntaJunta', url: absoluteUrl('') },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: templates.length,
+      itemListElement: templates.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.titulo,
+        description: `${t.descricao} ${t.valorTotalFormatado} em ${t.parcelasTexto}.`,
+        url: absoluteUrl(`templates.html#${t.slug}`),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: absoluteUrl('') },
+      { '@type': 'ListItem', position: 2, name: 'Templates', item: absoluteUrl('templates.html') },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="templates.html" jsonLd={jsonLd}
+  keywords={['template financeiro', 'caixinha', 'reserva de emergência', 'comprar à vista', 'quitar dívidas', 'JuntaJunta']}>
+  <Header current="templates" />
+
+  <main id="conteudo-principal">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Templates Oficiais</span>
+        <h1>Receitas prontas de caixinhas e quitação de dívidas</h1>
+        <p class="page-hero-lead">
+          Escolha um planejamento, abra no app e ajuste ao seu bolso. Todos os templates são <strong>100% gratuitos</strong>, não contêm nenhum dado pessoal e funcionam tanto no <strong>JuntaJunta Gratuito</strong> quanto no <strong>JuntaJunta Completo</strong>.
+        </p>
+        <ul class="hero-chips" aria-label="Garantias dos templates">
+          <li><span aria-hidden="true">🆓</span> Sempre gratuitos</li>
+          <li><span aria-hidden="true">🔒</span> Sem dados pessoais</li>
+          <li><span aria-hidden="true">📴</span> Importação offline</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="catalogo-titulo">
+      <div class="container">
+        <h2 id="catalogo-titulo" class="filter-status">Catálogo de templates</h2>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar templates por categoria"
+          data-filter-group data-filter-target="#templates-grid" data-filter-noun="templates">
+          <button type="button" class="filter-chip" data-filter="todos" data-label="Todos" aria-pressed="true">
+            Todos <span class="chip-count">({templates.length})</span>
+          </button>
+          {categorias.map((c) => (
+            <button type="button" class="filter-chip" data-filter={c.slug} data-label={c.nome} aria-pressed="false">
+              {c.nome} <span class="chip-count">({c.total})</span>
+            </button>
+          ))}
+        </div>
+        <p class="filter-status" data-filter-status aria-live="polite"></p>
+
+        <div id="templates-grid" class="templates-grid">
+          {templates.map((t) => (
+            <article class="template-card" id={t.slug} data-category={slugify(t.categoria)} aria-labelledby={`${t.slug}-titulo`}>
+              <div class="template-card-top">
+                <span class="template-emoji" aria-hidden="true">{t.emoji}</span>
+                <div class="template-tags">
+                  <span class="tag tag-category">{t.categoria}</span>
+                  <span class={`tag tag-level-${slugify(t.nivelDificuldade)}`} title="Intensidade do aporte mensal">{t.nivelDificuldade}</span>
+                  {t.placeholder && <span class="tag tag-preview" title="Arquivo oficial cifrado será publicado no lançamento">Prévia</span>}
+                </div>
+              </div>
+
+              <h2 id={`${t.slug}-titulo`}>{t.titulo}</h2>
+              <p>{t.descricao}</p>
+
+              <dl class="template-values">
+                <div>
+                  <dt>Valor total</dt>
+                  <dd>{t.valorTotalFormatado}</dd>
+                </div>
+                <div>
+                  <dt>{t.tipo === 'Parcelamento' ? 'Parcelas' : 'Ritmo mensal'}</dt>
+                  <dd>{t.parcelasTexto}</dd>
+                </div>
+              </dl>
+
+              <div class="template-actions">
+                <a class="btn btn-filled btn-sm" href={`${url('t/')}#${t.deepLinkHash}`}
+                  aria-label={`Abrir o template ${t.titulo} no JuntaJunta`}>
+                  Abrir no JuntaJunta
+                </a>
+                <a class="btn btn-tonal btn-sm" href={url(t.arquivoPath)} download
+                  type="application/octet-stream"
+                  aria-label={`Baixar o arquivo .jujutpl do template ${t.titulo}`}>
+                  Baixar .jujutpl
+                </a>
+              </div>
+              <p class="template-hint">Baixou o arquivo? No app, crie um novo Juntamento e toque em <strong>Importar template</strong> no Passo 1.</p>
+            </article>
+          ))}
+        </div>
+
+        <p class="empty-state" data-filter-empty hidden>
+          Ainda não há templates nesta categoria. O JuJu está preparando novas receitas!
+        </p>
+
+        <div class="note-tonal">
+          <strong>Privacidade em primeiro lugar:</strong> o botão <em>Abrir no JuntaJunta</em> leva o planejamento apenas no fragmento local do link (<code>#...</code>), que o navegador nunca envia a servidores. Se o app não estiver instalado, você verá a opção de baixá-lo na Google Play.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tonal" aria-labelledby="como-importar">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Como usar</span>
+          <h2 id="como-importar" class="section-title">Do site para o seu cofre em três toques</h2>
+          <p class="section-desc">Nada de cadastro: o template vira uma caixinha ou um parcelamento editável dentro do seu aparelho.</p>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <span class="howto-step">1</span>
+            <h3>Escolha a receita</h3>
+            <p>Filtre por categoria e veja o valor total e o ritmo mensal antes de importar.</p>
+          </div>
+          <div class="howto-card">
+            <span class="howto-step">2</span>
+            <h3>Abra no app</h3>
+            <p>No Android, <strong>Abrir no JuntaJunta</strong> leva direto ao app. Prefere o arquivo? Baixe o <code>.jujutpl</code> e importe no Passo 1 do assistente.</p>
+          </div>
+          <div class="howto-card">
+            <span class="howto-step">3</span>
+            <h3>Ajuste ao seu bolso</h3>
+            <p>Revise nome, valor e prazo antes de salvar. Tudo fica criptografado só no seu celular.</p>
+          </div>
+        </div>
+        <p class="note-tonal">
+          Quer sugerir uma receita nova? <a href={SITE.feedbackFormUrl} target="_blank" rel="noopener noreferrer">Envie pelo formulário de feedback</a> ou abra uma <a href={SITE.issuesUrl} target="_blank" rel="noopener noreferrer">Issue no GitHub</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer current="templates" />
+</BaseLayout>
+
+<script>
+  import '../scripts/filter-chips';
+</script>

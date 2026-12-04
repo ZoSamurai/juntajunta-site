@@ -1,0 +1,11 @@
+JUJUTPL-PLACEHOLDER
+id=tpl-005
+slug=viagem-de-ferias-planejada
+titulo=Viagem de Férias Planejada
+valorTotal=R$ 3.000,00
+ritmo=10x de R$ 300,00
+
+Este arquivo é um marcador de posição do catálogo oficial do site JuntaJunta.
+Ele será substituído pelo template oficial cifrado (.jujutpl, AES-256-GCM),
+exportado pela tela 'Compartilhar planejamento' do app JuntaJunta Completo.
+Não contém nenhum dado pessoal.

@@ -1,0 +1,102 @@
+---
+/**
+ * Header / Top App Bar M3 — mesma marcação do site original (ids `theme-toggle`,
+ * `menu-toggle` e `mobile-nav` consumidos por `/assets/js/main.js`).
+ */
+import { url } from '../lib/site';
+
+export interface NavLink {
+  href: string;
+  label: string;
+  current?: boolean;
+  external?: boolean;
+}
+
+export interface Props {
+  links?: NavLink[];
+  mobileLinks?: NavLink[];
+  current?: 'templates' | 'blog';
+}
+
+const { current } = Astro.props;
+
+const defaultLinks: NavLink[] = [
+  { href: url('index.html#recursos'), label: 'Recursos' },
+  { href: url('index.html#seguranca'), label: 'Segurança' },
+  { href: url('templates.html'), label: 'Templates', current: current === 'templates' },
+  { href: url('blog.html'), label: 'Blog', current: current === 'blog' },
+  { href: url('privacidade.html'), label: 'Privacidade' },
+  { href: url('index.html#comunidade'), label: 'Suporte' },
+];
+
+const defaultMobileLinks: NavLink[] = [
+  { href: url('index.html'), label: 'Início' },
+  { href: url('index.html#recursos'), label: 'Recursos' },
+  { href: url('templates.html'), label: 'Templates', current: current === 'templates' },
+  { href: url('blog.html'), label: 'Blog', current: current === 'blog' },
+  { href: url('privacidade.html'), label: 'Política de Privacidade' },
+  { href: url('termos.html'), label: 'Termos de Uso' },
+  { href: 'https://github.com/ZoSamurai/juntajunta-site/issues', label: 'Suporte / Issues', external: true },
+];
+
+const links = Astro.props.links ?? defaultLinks;
+const mobileLinks = Astro.props.mobileLinks ?? defaultMobileLinks;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={url('index.html')} aria-label="JuntaJunta — Página inicial">
+      <img class="brand-logo" src={url('assets/img/juju-logo.png')} alt="Mascote JuJu do JuntaJunta" width="44" height="32">
+      <span>JuntaJunta</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.current ? 'page' : undefined}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+        >{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema do site">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <button id="menu-toggle" class="icon-btn menu-toggle-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
+    {mobileLinks.map((link) => (
+      <a
+        href={link.href}
+        aria-current={link.current ? 'page' : undefined}
+        target={link.external ? '_blank' : undefined}
+        rel={link.external ? 'noopener noreferrer' : undefined}
+      >{link.label}</a>
+    ))}
+  </nav>
+</header>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /juntajunta-site/t/
+
+Sitemap: https://zosamurai.github.io/juntajunta-site/sitemap-index.xml

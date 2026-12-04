@@ -1,0 +1,11 @@
+JUJUTPL-PLACEHOLDER
+id=tpl-001
+slug=reserva-emergencia-inicial
+titulo=Reserva de Emergência Inicial
+valorTotal=R$ 1.200,00
+ritmo=12x de R$ 100,00
+
+Este arquivo é um marcador de posição do catálogo oficial do site JuntaJunta.
+Ele será substituído pelo template oficial cifrado (.jujutpl, AES-256-GCM),
+exportado pela tela 'Compartilhar planejamento' do app JuntaJunta Completo.
+Não contém nenhum dado pessoal.

@@ -1,0 +1,11 @@
+JUJUTPL-PLACEHOLDER
+id=tpl-006
+slug=sair-do-rotativo-do-cartao
+titulo=Sair do Rotativo do Cartão
+valorTotal=R$ 1.500,00
+ritmo=6x de R$ 250,00
+
+Este arquivo é um marcador de posição do catálogo oficial do site JuntaJunta.
+Ele será substituído pelo template oficial cifrado (.jujutpl, AES-256-GCM),
+exportado pela tela 'Compartilhar planejamento' do app JuntaJunta Completo.
+Não contém nenhum dado pessoal.

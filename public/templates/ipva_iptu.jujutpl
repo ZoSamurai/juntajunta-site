@@ -1,0 +1,11 @@
+JUJUTPL-PLACEHOLDER
+id=tpl-002
+slug=ipva-iptu-sem-sufoco
+titulo=IPVA + IPTU sem Sufoco
+valorTotal=R$ 1.800,00
+ritmo=12x de R$ 150,00
+
+Este arquivo é um marcador de posição do catálogo oficial do site JuntaJunta.
+Ele será substituído pelo template oficial cifrado (.jujutpl, AES-256-GCM),
+exportado pela tela 'Compartilhar planejamento' do app JuntaJunta Completo.
+Não contém nenhum dado pessoal.
